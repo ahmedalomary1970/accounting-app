@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="box" style="max-width:480px;">
+  <h3>تسجيل الدخول</h3>
+  <form method="post">
+    <div>
+      <label>اسم المستخدم</label>
+      <input name="username" required>
+    </div>
+    <div>
+      <label>كلمة المرور</label>
+      <input name="password" type="password" required>
+    </div>
+    <div style="margin-top:10px;">
+      <button type="submit">دخول</button>
+    </div>
+    <div style="margin-top:10px; font-size:13px; color:#555;">
+      المستخدم الافتراضي: <b>admin</b> — كلمة المرور: <b>1234</b>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

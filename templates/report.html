@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="box">
+  <h3>تقرير حركات العميل</h3>
+  <form method="post">
+    <div>
+      <label>العميل</label>
+      <select name="customer" required>
+        <option value="">-- اختر --</option>
+        {% for c in customers %}
+          <option value="{{c}}" {% if c==selected_customer %}selected{% endif %}>{{c}}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label>العملة</label>
+      <select name="currency" required>
+        <option value="ALL" {% if selected_currency=="ALL" %}selected{% endif %}>كلاهما</option>
+        <option value="IQD" {% if selected_currency=="IQD" %}selected{% endif %}>دينار</option>
+        <option value="USD" {% if selected_currency=="USD" %}selected{% endif %}>دولار</option>
+      </select>
+    </div>
+
+    <button type="submit">عرض التقرير</button>
+  </form>
+
+  {% if rows %}
+    <table>
+      <thead>
+        <tr>
+          <th>التاريخ</th>
+          <th>العملة</th>
+          <th>داخل</th>
+          <th>صادر</th>
+          <th>الرصيد</th>
+          <th>ملاحظات</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{r.date}}</td>
+          <td>{{r.cur}}</td>
+          <td>{{r.in}}</td>
+          <td>{{r.out}}</td>
+          <td>{{"%.2f"|format(r.bal)}}</td>
+          <td>{{r.note}}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+
+{% endblock %}

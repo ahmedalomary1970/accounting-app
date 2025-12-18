@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="box">
+  <h3>إضافة عميل</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="add_customer">
+    <label>اسم العميل</label>
+    <input name="customer_name" required>
+    <button type="submit">حفظ العميل</button>
+  </form>
+</div>
+
+<div class="box">
+  <h3>إضافة حركة</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="add_tx">
+
+    <div>
+      <label>العميل</label>
+      <select name="customer" required>
+        <option value="">-- اختر --</option>
+        {% for c in customers %}
+          <option value="{{c}}">{{c}}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label>نوع الحركة</label>
+      <select name="direction" required>
+        <option value="IN">داخل (قبض)</option>
+        <option value="OUT">صادر (دفع)</option>
+      </select>
+    </div>
+
+    <div>
+      <label>العملة</label>
+      <select name="currency" required>
+        <option value="IQD">دينار</option>
+        <option value="USD">دولار</option>
+      </select>
+    </div>
+
+    <div>
+      <label>المبلغ</label>
+      <input name="amount" required>
+    </div>
+
+    <div>
+      <label>ملاحظات</label>
+      <input name="note">
+    </div>
+
+    <button type="submit">حفظ الحركة</button>
+  </form>
+</div>
+
+{% endblock %}
